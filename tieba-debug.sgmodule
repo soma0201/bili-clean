@@ -1,7 +1,11 @@
-#!name=贴吧 · 抓包探针（诊断完删掉）
-#!desc=只把贴吧的请求路径和响应类型打到日志里，不修改任何内容。用完请删除。
-#!version=1.0.0
+#!name=贴吧 · 抓包探针 v3（强制回落 TCP）
+#!desc=诊断用：屏蔽 QUIC，逼贴吧走 TCP，才能被解密和抓取。用完删掉本模块即可恢复。
+#!version=3.0.0
 #!date=2026-12-03
+
+[General]
+# 屏蔽 QUIC（UDP/443）。all = 直连和代理都屏蔽，逼所有 App 回落 TCP/TLS
+block-quic = all
 
 [Script]
 http-response ^https?://(tiebac|c\.tieba)\.baidu\.com/ script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/tieba-debug.js, requires-body=1, binary-body-mode=1, tag=tieba-debug
