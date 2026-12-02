@@ -49,3 +49,18 @@ const KILL_TAB_ID   = [180];                                // 按 id 删（180 
 ## 说明
 
 脚本只改返回给 App 的 JSON，不改请求、不发外部网络请求、出错时原样放行。仅个人使用。
+
+## v1.0.1 变更：搜索默认词改走 gRPC
+
+新版 App 的搜索框默认词不再走 `x/v2/search/defaultwords`，而是走 gRPC：
+
+```
+/bilibili.app.interface.v1.Search/Default
+/bilibili.app.interface.v1.Search/DefaultWords
+```
+
+且拿不到时会 fallback 到 `app.bilibili.com` / `app.biliapi.com` / `app.biliapi.net` / `app.bilibili.net`。
+所以 v1.0.1 增加了一条 `[URL Rewrite]` 一次拦全五个域名，并把它们加进 MITM。
+
+**回滚**：如果加了 `grpc.biliapi.net` 之后 B 站变慢或加载异常，把 `[MITM]` 里除 `app.bilibili.com`
+以外的域名删掉、同时删掉 `[URL Rewrite]` 那段，就退回到 v1.0.0 的行为（默认词会回来，但其它功能不受影响）。

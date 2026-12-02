@@ -1,6 +1,6 @@
 #!name=BiliBili 净化 · 精简版
 #!desc=只做四件事：去开屏广告、去底栏「发布」「会员购」、去搜索默认填词、去热搜。不动其它界面。
-#!version=1.0.0
+#!version=1.0.1
 #!date=2026-12-03
 
 [Script]
@@ -10,8 +10,13 @@ http-response ^https?://app\.bilibili\.com/x/v2/splash/(show|list) script-path=h
 # 底栏：删掉「发布」「会员购」
 http-response ^https?://app\.bilibili\.com/x/resource/show/tab script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-tab
 
-# 搜索：默认填词 + 热搜
+# 搜索：热搜 + 旧版默认词接口
 http-response ^https?://app\.bilibili\.com/x/v2/search/(defaultwords|square) script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-search
 
+[URL Rewrite]
+# 搜索默认填词（新版走 gRPC，且带 fallback 域名，一次拦全）
+# 路径同时覆盖 Search/Default 与 Search/DefaultWords 两种拼法
+^https?://(grpc\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com|app\.biliapi\.net|app\.bilibili\.net)/bilibili\.app\.interface\.v1\.Search/Default - reject-200
+
 [MITM]
-hostname = %APPEND% app.bilibili.com
+hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, app.biliapi.com, app.biliapi.net, app.bilibili.net
