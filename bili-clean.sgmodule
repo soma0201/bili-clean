@@ -5,13 +5,13 @@
 
 [Script]
 # 开屏：展示接口 + 预加载接口
-http-response ^https?://app\.bilibili\.com/x/v2/splash/(show|list) script-path=https://cdn.jsdelivr.net/gh/YOUR_GITHUB_NAME/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-splash
+http-response ^https?://app\.bilibili\.com/x/v2/splash/(show|list) script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-splash
 
 # 底栏：删掉「发布」「会员购」
-http-response ^https?://app\.bilibili\.com/x/resource/show/tab script-path=https://cdn.jsdelivr.net/gh/YOUR_GITHUB_NAME/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-tab
+http-response ^https?://app\.bilibili\.com/x/resource/show/tab script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-tab
 
 # 搜索：默认填词 + 热搜
-http-response ^https?://app\.bilibili\.com/x/v2/search/(defaultwords|square) script-path=https://cdn.jsdelivr.net/gh/YOUR_GITHUB_NAME/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-search
+http-response ^https?://app\.bilibili\.com/x/v2/search/(defaultwords|square) script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/bili-clean.js, requires-body=1, tag=bili-search
 
 [MITM]
 hostname = %APPEND% app.bilibili.com
