@@ -1,0 +1,7 @@
+#!name=BiliBili 调试（看完就删）
+#!desc=只把域名加进解密列表，不改任何内容。用来在 Shadowrocket 日志里看到 B 站真实的请求路径。
+#!version=1.0.0
+#!date=2026-12-03
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, api.bilibili.com, api.vc.bilibili.com, grpc.biliapi.net, app.biliapi.com, app.biliapi.net, app.bilibili.net
