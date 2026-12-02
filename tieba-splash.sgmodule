@@ -1,0 +1,11 @@
+#!name=贴吧 · 去开屏广告
+#!desc=只去掉开屏广告，其它界面和功能一律不动。
+#!version=1.0.0
+#!date=2026-12-03
+
+[Script]
+# 开屏广告接口（tiebac 主域名，c.tieba 兼容老版本）
+http-response ^https?://(tiebac|c\.tieba)\.baidu\.com/c/f/ad/getSplashAd script-path=https://cdn.jsdelivr.net/gh/soma0201/bili-clean@main/tieba-splash.js, requires-body=1, tag=tieba-splash
+
+[MITM]
+hostname = %APPEND% tiebac.baidu.com, c.tieba.baidu.com
